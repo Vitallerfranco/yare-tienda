@@ -17,6 +17,10 @@ dist-ssr
 .env.local
 .env.*.local
 
+# Firebase service account keys (never commit these)
+service-account*.json
+*-firebase-adminsdk-*.json
+
 # Raw/original photo files kept loose in this folder (not part of the web project;
 # the actual site images live under public/images and src/assets)
 /*.jpg
