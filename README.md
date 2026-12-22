@@ -1,6 +1,6 @@
 # Yaré — E-commerce sin pagos online
 
-Sitio de Yaré (mates, bombillas, materas, yerberos y accesorios), con catálogo,
+Sitio de Yaré (mates, materas y combos de regalo), con catálogo,
 carrito, checkout que cierra por WhatsApp, y un panel de administración
 completo. No integra ninguna pasarela de pago: el pago y el envío se coordinan
 siempre por WhatsApp.
@@ -22,7 +22,7 @@ npm run dev
 ```
 
 El sitio funciona **sin Firebase configurado**: usa datos de ejemplo
-(`src/data/seed.ts`, 16 productos) como catálogo de lectura y guarda los
+(`src/data/seed.ts`, 11 productos) como catálogo de lectura y guarda los
 pedidos en `localStorage` en vez de Firestore. Es útil para ver el diseño y
 probar el flujo de compra de punta a punta sin crear un proyecto de Firebase
 todavía. El panel `/admin` sí requiere Firebase configurado (ver abajo).
@@ -42,8 +42,16 @@ todavía. El panel `/admin` sí requiere Firebase configurado (ver abajo).
    firebase deploy --only firestore:rules,storage:rules
    ```
 
-5. Cargá productos, categorías y contenido desde `/admin` (o migrá
-   `src/data/seed.ts` a Firestore con un script propio).
+5. Migrá el catálogo de ejemplo (productos, categorías, códigos de
+   descuento, testimonios, preguntas frecuentes y configuración) a Firestore
+   con un solo comando:
+
+   ```bash
+   GOOGLE_APPLICATION_CREDENTIALS=./service-account.json npm run migrate-seed
+   ```
+
+   Es seguro correrlo más de una vez (sobrescribe los mismos documentos en
+   vez de duplicarlos). Después de esto ya podés editar todo desde `/admin`.
 
 ### Crear el usuario admin y el custom claim
 
