@@ -1,14 +1,18 @@
 import { useMemo } from 'react'
-import { Package, ClipboardList, AlertTriangle, TrendingUp } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Package, ClipboardList, AlertTriangle, TrendingUp, Plus, Pencil } from 'lucide-react'
 import { useAsyncData } from '@/hooks/useAsyncData'
 import { getOrders } from '@/lib/firebase/orders'
 import { getAllProductsAdmin } from '@/lib/firebase/products'
+import { ButtonLink } from '@/components/ui/Button'
 import { formatPrice } from '@/utils/format'
 
 function StatCard({ icon: Icon, label, value }: { icon: typeof Package; label: string; value: string | number }) {
   return (
     <div className="rounded-xl bg-cream p-5 shadow-softer">
-      <Icon className="h-5 w-5 text-bronze" />
+      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-bronze/10">
+        <Icon className="h-4 w-4 text-bronze" strokeWidth={1.75} />
+      </span>
       <p className="mt-3 text-2xl font-serif">{value}</p>
       <p className="text-sm text-olive-900/60">{label}</p>
     </div>
@@ -38,7 +42,7 @@ export default function AdminResumen() {
 
     return {
       monthCount: monthOrders.length,
-      monthTotal: monthOrders.reduce((sum, o) => sum + o.subtotal, 0),
+      monthTotal: monthOrders.reduce((sum, o) => sum + (o.total ?? o.subtotal), 0),
       pendingCount: pending.length,
       outOfStock,
       topProducts,
@@ -47,7 +51,20 @@ export default function AdminResumen() {
 
   return (
     <div>
-      <h1 className="font-serif text-3xl">Resumen</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-serif text-3xl">Resumen</h1>
+        <div className="flex gap-2">
+          <ButtonLink to="/admin/productos/nuevo" size="sm">
+            <Plus className="h-4 w-4" /> Nuevo producto
+          </ButtonLink>
+          <Link
+            to="/admin/pedidos"
+            className="inline-flex items-center gap-2 rounded-lg border border-olive-900/20 px-3 py-2 text-sm font-medium hover:border-bronze"
+          >
+            <ClipboardList className="h-4 w-4" /> Ver pedidos
+          </Link>
+        </div>
+      </div>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard icon={ClipboardList} label="Pedidos este mes" value={stats.monthCount} />
@@ -75,8 +92,16 @@ export default function AdminResumen() {
           <ul className="mt-3 space-y-2 text-sm">
             {stats.outOfStock.length === 0 && <li className="text-olive-900/50">Todo con stock disponible.</li>}
             {stats.outOfStock.map((p) => (
-              <li key={p.id} className="flex items-center gap-2 text-olive-900/80">
-                <Package className="h-3.5 w-3.5" /> {p.name}
+              <li key={p.id}>
+                <Link
+                  to={`/admin/productos/${p.id}`}
+                  className="flex items-center justify-between gap-2 text-olive-900/80 hover:text-bronze"
+                >
+                  <span className="flex items-center gap-2">
+                    <Package className="h-3.5 w-3.5" /> {p.name}
+                  </span>
+                  <Pencil className="h-3.5 w-3.5 opacity-50" />
+                </Link>
               </li>
             ))}
           </ul>
