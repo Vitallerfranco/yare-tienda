@@ -101,7 +101,7 @@ export function CartDrawer() {
                 <div className="border-t border-olive-900/10 p-5">
                   <div className="flex items-center justify-between pb-4">
                     <span className="text-sm text-olive-900/70">Subtotal</span>
-                    <span className="font-serif text-xl">{formatPrice(subtotal(wholesaleThreshold))}</span>
+                    <span className="font-sans text-xl font-bold">{formatPrice(subtotal(wholesaleThreshold))}</span>
                   </div>
                   <ButtonLink to="/checkout" onClick={closeCart} className="w-full" size="lg">
                     Finalizar pedido

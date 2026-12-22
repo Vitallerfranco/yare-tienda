@@ -54,7 +54,7 @@ export function ProductCard({ product }: ProductCardProps) {
               <Badge tone="danger">{discountPercent}% OFF</Badge>
             </div>
           )}
-          <p className="font-serif text-2xl font-semibold leading-tight text-olive-950">
+          <p className="font-sans text-2xl font-bold leading-tight text-olive-950">
             {formatPrice(onSale ? product.salePrice! : product.priceRetail)}
           </p>
         </div>

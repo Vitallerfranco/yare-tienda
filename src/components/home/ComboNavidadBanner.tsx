@@ -66,7 +66,7 @@ export function ComboNavidadBanner() {
               ))}
             </ul>
           )}
-          <p className="mt-3 font-serif text-2xl text-bronze-light">{formatPrice(product.priceRetail)}</p>
+          <p className="mt-3 font-sans text-2xl font-bold text-bronze-light">{formatPrice(product.priceRetail)}</p>
           <div className="mt-6">
             <ButtonLink to={`/productos/${product.slug}`} variant="secondary" size="lg">
               Ver combo

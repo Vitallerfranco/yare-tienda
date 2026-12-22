@@ -85,7 +85,7 @@ export default function ProductoDetalle() {
               </div>
             )}
             <div className="flex items-baseline gap-3">
-              <span className="font-serif text-4xl font-semibold text-olive-950 sm:text-5xl">{formatPrice(unitPrice)}</span>
+              <span className="font-sans text-4xl font-bold text-olive-950 sm:text-5xl">{formatPrice(unitPrice)}</span>
               {isWholesale && <Badge tone="bronze">Precio mayorista</Badge>}
             </div>
           </div>

@@ -13,7 +13,7 @@ function StatCard({ icon: Icon, label, value }: { icon: typeof Package; label: s
       <span className="flex h-9 w-9 items-center justify-center rounded-full bg-bronze/10">
         <Icon className="h-4 w-4 text-bronze" strokeWidth={1.75} />
       </span>
-      <p className="mt-3 text-2xl font-serif">{value}</p>
+      <p className="mt-3 font-sans text-2xl font-bold">{value}</p>
       <p className="text-sm text-olive-900/60">{label}</p>
     </div>
   )

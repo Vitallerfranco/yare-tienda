@@ -318,7 +318,7 @@ export default function Checkout() {
             )}
             <div className="flex items-center justify-between pt-1">
               <span className="font-medium">Total</span>
-              <span className="font-serif text-xl">{formatPrice(total)}</span>
+              <span className="font-sans text-xl font-bold">{formatPrice(total)}</span>
             </div>
           </div>
           <Link to="/productos" className="mt-3 inline-block text-xs text-olive-900/60 hover:text-bronze">
