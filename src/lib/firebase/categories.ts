@@ -1,4 +1,4 @@
-import { collection, doc, getDocs, addDoc, updateDoc, deleteDoc, query, orderBy } from 'firebase/firestore'
+import { collection, doc, getDocs, addDoc, updateDoc, deleteDoc, query, orderBy, writeBatch } from 'firebase/firestore'
 import { db, firebaseEnabled } from './config'
 import { seedCategories } from '@/data/seed'
 import type { Category } from '@/types'
@@ -29,5 +29,7 @@ export async function deleteCategory(id: string): Promise<void> {
 
 export async function reorderCategories(categories: Category[]): Promise<void> {
   if (!firebaseEnabled || !db) throw new Error('Firebase no está configurado.')
-  await Promise.all(categories.map((c, i) => updateDoc(doc(db!, COLLECTION, c.id), { order: i })))
+  const batch = writeBatch(db)
+  categories.forEach((c, i) => batch.update(doc(db!, COLLECTION, c.id), { order: i }))
+  await batch.commit()
 }

@@ -25,7 +25,7 @@ const STATUS_TONES: Record<OrderStatus, string> = {
 }
 
 function toCsv(orders: Order[]): string {
-  const header = ['Pedido', 'Fecha', 'Cliente', 'Teléfono', 'Localidad', 'Entrega', 'Subtotal', 'Estado']
+  const header = ['Pedido', 'Fecha', 'Cliente', 'Teléfono', 'Localidad', 'Entrega', 'Subtotal', 'Código', 'Descuento', 'Total', 'Estado']
   const rows = orders.map((o) => [
     o.orderNumber,
     new Date(o.createdAt).toLocaleString('es-AR'),
@@ -34,6 +34,9 @@ function toCsv(orders: Order[]): string {
     `${o.locality}, ${o.province}`,
     o.deliveryMethod,
     String(o.subtotal),
+    o.discountCode ?? '',
+    o.discountAmount ? String(o.discountAmount) : '',
+    String(o.total ?? o.subtotal),
     o.status,
   ])
   return [header, ...rows].map((r) => r.map((v) => `"${v.replace(/"/g, '""')}"`).join(',')).join('\n')
@@ -99,7 +102,7 @@ export default function AdminPedidos() {
               <th className="p-3">Pedido</th>
               <th className="p-3">Fecha</th>
               <th className="p-3">Cliente</th>
-              <th className="p-3">Subtotal</th>
+              <th className="p-3">Total</th>
               <th className="p-3">Estado</th>
               <th className="p-3 text-right">Acciones</th>
             </tr>
@@ -116,7 +119,12 @@ export default function AdminPedidos() {
                 </td>
                 <td className="p-3 text-olive-900/70">{new Date(order.createdAt).toLocaleDateString('es-AR')}</td>
                 <td className="p-3">{order.customerName}</td>
-                <td className="p-3">{formatPrice(order.subtotal)}</td>
+                <td className="p-3">
+                  {formatPrice(order.total ?? order.subtotal)}
+                  {order.discountCode && (
+                    <p className="text-xs text-bronze">{order.discountCode}</p>
+                  )}
+                </td>
                 <td className="p-3">
                   <select
                     value={order.status}
@@ -165,9 +173,21 @@ export default function AdminPedidos() {
                 </li>
               ))}
             </ul>
-            <div className="mt-2 flex justify-between border-t border-olive-900/10 pt-3 font-medium">
-              <span>Subtotal</span>
-              <span>{formatPrice(selected.subtotal)}</span>
+            <div className="mt-2 space-y-1 border-t border-olive-900/10 pt-3 text-sm">
+              <div className="flex justify-between">
+                <span className="text-olive-900/60">Subtotal</span>
+                <span>{formatPrice(selected.subtotal)}</span>
+              </div>
+              {selected.discountCode && (
+                <div className="flex justify-between text-bronze">
+                  <span>Descuento ({selected.discountCode})</span>
+                  <span>-{formatPrice(selected.discountAmount ?? 0)}</span>
+                </div>
+              )}
+              <div className="flex justify-between font-medium">
+                <span>Total</span>
+                <span>{formatPrice(selected.total ?? selected.subtotal)}</span>
+              </div>
             </div>
             <a
               href={buildWhatsAppUrl(selected.customerPhone, '')}

@@ -62,6 +62,11 @@ export default function AdminDescuentos() {
       setError('El valor del descuento tiene que ser mayor a 0.')
       return
     }
+    const normalizedCode = form.code.trim().toUpperCase()
+    if ((list ?? []).some((c) => c.code === normalizedCode)) {
+      setError(`Ya existe un código "${normalizedCode}". Elegí otro nombre.`)
+      return
+    }
     setSaving(true)
     try {
       const id = await createDiscountCode({

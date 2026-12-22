@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { ArrowUp, ArrowDown, Plus, Trash2, Upload, X } from 'lucide-react'
 import { useAsyncData } from '@/hooks/useAsyncData'
 import { getCategories } from '@/lib/firebase/categories'
-import { getProductById, createProduct, updateProduct } from '@/lib/firebase/products'
+import { getProductById, getProductBySlug, createProduct, updateProduct } from '@/lib/firebase/products'
 import { uploadProductImage } from '@/lib/firebase/storage'
 import { Button } from '@/components/ui/Button'
 import { ProductImage } from '@/components/ui/ProductImage'
@@ -43,6 +43,7 @@ export default function AdminProductoForm() {
   const [uploading, setUploading] = useState(false)
   const [saving, setSaving] = useState(false)
   const [slugEdited, setSlugEdited] = useState(false)
+  const [error, setError] = useState('')
 
   useEffect(() => {
     if (existing) {
@@ -103,12 +104,19 @@ export default function AdminProductoForm() {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
+    setError('')
     if (!form.categoryId) {
-      alert('Elegí una categoría.')
+      setError('Elegí una categoría.')
       return
     }
     setSaving(true)
     try {
+      const existingWithSlug = await getProductBySlug(form.slug)
+      if (existingWithSlug && existingWithSlug.id !== id) {
+        setError(`Ya hay otro producto con la URL "${form.slug}". Cambiá el nombre o el slug.`)
+        setSaving(false)
+        return
+      }
       if (isEditing && id) {
         await updateProduct(id, form)
       } else {
@@ -116,7 +124,7 @@ export default function AdminProductoForm() {
       }
       navigate('/admin/productos')
     } catch {
-      alert('No se pudo guardar. Revisá que Firebase esté configurado.')
+      setError('No se pudo guardar. Revisá que Firebase esté configurado.')
     } finally {
       setSaving(false)
     }
@@ -325,6 +333,8 @@ export default function AdminProductoForm() {
             ))}
           </div>
         </div>
+
+        {error && <p className="text-sm text-red-600">{error}</p>}
 
         <div className="flex gap-3">
           <Button type="submit" size="lg" disabled={saving}>

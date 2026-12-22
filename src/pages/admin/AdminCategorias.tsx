@@ -30,8 +30,11 @@ export default function AdminCategorias() {
     }
   }
 
-  async function handleRename(id: string, name: string) {
+  function handleNameInput(id: string, name: string) {
     setList(list.map((c) => (c.id === id ? { ...c, name, slug: slugify(name) } : c)))
+  }
+
+  async function handleRenameCommit(id: string, name: string) {
     try {
       await updateCategory(id, { name, slug: slugify(name) })
     } catch {
@@ -105,7 +108,8 @@ export default function AdminCategorias() {
 
             <input
               value={category.name}
-              onChange={(e) => handleRename(category.id, e.target.value)}
+              onChange={(e) => handleNameInput(category.id, e.target.value)}
+              onBlur={(e) => handleRenameCommit(category.id, e.target.value)}
               className="flex-1 rounded-lg border border-olive-900/20 bg-white/50 px-3 py-2 outline-none focus:border-bronze"
             />
 

@@ -1,5 +1,5 @@
 import {
-  collection, doc, getDocs, addDoc, updateDoc, deleteDoc, query, orderBy,
+  collection, doc, getDocs, addDoc, updateDoc, deleteDoc, query, orderBy, increment,
 } from 'firebase/firestore'
 import { db, firebaseEnabled } from './config'
 import { seedDiscountCodes } from '@/data/seed'
@@ -90,6 +90,13 @@ export async function validateDiscountCode(rawCode: string, subtotal: number): P
   return { valid: true, message: '¡Código aplicado!', discount: found, discountAmount }
 }
 
+// Usa un incremento atómico en Firestore (en vez de leer y volver a escribir
+// el contador) para que dos compras casi simultáneas con el mismo código no
+// se pisen entre sí y "pierdan" un uso.
 export async function registerDiscountCodeUsage(id: string, currentUsageCount: number): Promise<void> {
-  await updateDiscountCode(id, { usageCount: currentUsageCount + 1 })
+  if (!firebaseEnabled || !db) {
+    await updateDiscountCode(id, { usageCount: currentUsageCount + 1 })
+    return
+  }
+  await updateDoc(doc(db, COLLECTION, id), { usageCount: increment(1) })
 }
