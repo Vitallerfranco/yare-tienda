@@ -35,6 +35,21 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Códigos de descuento: lectura pública (el checkout valida el código),
+    // escritura completa solo admin. Además, se permite que el checkout
+    // público incremente en 1 el contador de usos al confirmar un pedido,
+    // sin poder tocar ningún otro campo del código.
+    match /codigosDescuento/{codeId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || isValidUsageIncrement(resource.data, request.resource.data);
+    }
+
+    function isValidUsageIncrement(before, after) {
+      return after.diff(before).affectedKeys().hasOnly(['usageCount'])
+        && after.usageCount == before.usageCount + 1;
+    }
+
     // Pedidos: cualquiera puede crear uno (checkout público), con forma válida.
     // Solo lectura y modificación por admin (panel de pedidos).
     match /pedidos/{orderId} {
