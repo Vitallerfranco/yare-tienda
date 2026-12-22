@@ -1,0 +1,72 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Productos: lectura pública, escritura solo admin.
+    match /productos/{productId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Categorías: lectura pública, escritura solo admin.
+    match /categorias/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Contenido del sitio (hero, about, config, etc): lectura pública, escritura solo admin.
+    match /contenido/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /testimonios/{testimonialId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /faqs/{faqId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Pedidos: cualquiera puede crear uno (checkout público), con forma válida.
+    // Solo lectura y modificación por admin (panel de pedidos).
+    match /pedidos/{orderId} {
+      allow read: if isAdmin();
+      allow update, delete: if isAdmin();
+      allow create: if isValidOrder(request.resource.data);
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(
+        ['orderNumber', 'items', 'subtotal', 'customerName', 'customerPhone',
+         'locality', 'province', 'deliveryMethod', 'status', 'createdAt', 'waMessage']
+      )
+      && data.orderNumber is string
+      && data.items is list && data.items.size() > 0 && data.items.size() <= 50
+      && data.subtotal is number && data.subtotal > 0
+      && data.customerName is string && data.customerName.size() > 0 && data.customerName.size() <= 80
+      && data.customerPhone is string && data.customerPhone.size() > 0 && data.customerPhone.size() <= 20
+      && data.locality is string && data.locality.size() <= 80
+      && data.province is string && data.province.size() <= 80
+      && data.deliveryMethod in ['envio', 'retiro', 'correo']
+      && data.status == 'pendiente'
+      && data.createdAt is number
+      // Rate limiting básico: el timestamp declarado no puede estar desfasado
+      // más de 2 minutos respecto al reloj del servidor.
+      && data.createdAt > (request.time.toMillis() - 120000)
+      && data.createdAt < (request.time.toMillis() + 120000);
+    }
+
+    // Todo lo demás: denegado por defecto.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
