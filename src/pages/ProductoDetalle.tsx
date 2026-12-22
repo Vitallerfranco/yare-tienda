@@ -73,14 +73,21 @@ export default function ProductoDetalle() {
               <Badge tone="danger">Oferta</Badge>
             </div>
           )}
-          <h1 className="font-serif text-3xl sm:text-4xl">{product.name}</h1>
+          <h1 className="font-serif text-2xl text-olive-900/80 sm:text-3xl">{product.name}</h1>
 
-          <div className="mt-3 flex items-baseline gap-3">
-            <span className="font-serif text-2xl text-olive-950">{formatPrice(unitPrice)}</span>
+          <div className="mt-3">
             {!isWholesale && onSale && (
-              <span className="text-base text-olive-900/40 line-through">{formatPrice(product.priceRetail)}</span>
+              <div className="flex items-center gap-2">
+                <span className="text-base text-olive-900/40 line-through">{formatPrice(product.priceRetail)}</span>
+                <Badge tone="danger">
+                  {Math.round((1 - product.salePrice! / product.priceRetail) * 100)}% OFF
+                </Badge>
+              </div>
             )}
-            {isWholesale && <Badge tone="bronze">Precio mayorista</Badge>}
+            <div className="flex items-baseline gap-3">
+              <span className="font-serif text-4xl font-semibold text-olive-950 sm:text-5xl">{formatPrice(unitPrice)}</span>
+              {isWholesale && <Badge tone="bronze">Precio mayorista</Badge>}
+            </div>
           </div>
           <p className="mt-1 text-xs text-olive-900/50">
             Precio mayorista {formatPrice(product.priceWholesale)} a partir de {product.wholesaleMinQty} unidades

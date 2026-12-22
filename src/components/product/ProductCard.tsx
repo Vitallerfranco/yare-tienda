@@ -14,6 +14,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const addItem = useCartStore((s) => s.addItem)
   const outOfStock = product.stock <= 0
   const onSale = typeof product.salePrice === 'number' && product.salePrice < product.priceRetail
+  const discountPercent = onSale ? Math.round((1 - product.salePrice! / product.priceRetail) * 100) : 0
 
   return (
     <div className="group relative flex flex-col overflow-hidden rounded-xl bg-white/40 shadow-softer transition-shadow hover:shadow-soft">
@@ -44,11 +45,18 @@ export function ProductCard({ product }: ProductCardProps) {
 
       <div className="flex flex-1 flex-col gap-1 p-4">
         <Link to={`/productos/${product.slug}`}>
-          <h3 className="font-serif text-lg leading-snug text-olive-950 line-clamp-2">{product.name}</h3>
+          <h3 className="text-sm leading-snug text-olive-900/70 line-clamp-2">{product.name}</h3>
         </Link>
-        <div className="mt-auto flex items-baseline gap-2 pt-2">
-          <p className="text-base font-medium text-olive-900">{formatPrice(onSale ? product.salePrice! : product.priceRetail)}</p>
-          {onSale && <p className="text-sm text-olive-900/40 line-through">{formatPrice(product.priceRetail)}</p>}
+        <div className="mt-auto pt-2">
+          {onSale && (
+            <div className="flex items-center gap-2">
+              <p className="text-sm text-olive-900/40 line-through">{formatPrice(product.priceRetail)}</p>
+              <Badge tone="danger">{discountPercent}% OFF</Badge>
+            </div>
+          )}
+          <p className="font-serif text-2xl font-semibold leading-tight text-olive-950">
+            {formatPrice(onSale ? product.salePrice! : product.priceRetail)}
+          </p>
         </div>
       </div>
 
