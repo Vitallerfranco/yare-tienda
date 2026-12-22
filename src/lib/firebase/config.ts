@@ -1,5 +1,5 @@
 import { initializeApp, getApps } from 'firebase/app'
-import { getFirestore } from 'firebase/firestore'
+import { initializeFirestore, getFirestore } from 'firebase/firestore'
 import { getAuth } from 'firebase/auth'
 import { getStorage } from 'firebase/storage'
 
@@ -18,6 +18,20 @@ export const app = firebaseEnabled
   ? getApps()[0] ?? initializeApp(firebaseConfig)
   : undefined
 
-export const db = app ? getFirestore(app) : undefined
+// ignoreUndefinedProperties: los formularios del admin dejan campos opcionales
+// (precio de oferta, compra mínima, vencimiento, etc.) en `undefined` cuando
+// están vacíos, y Firestore rechaza por defecto cualquier valor `undefined`.
+// El try/catch cubre los recargados en caliente de Vite, donde este módulo
+// puede volver a ejecutarse sobre una instancia de Firestore ya inicializada.
+function initDb() {
+  if (!app) return undefined
+  try {
+    return initializeFirestore(app, { ignoreUndefinedProperties: true })
+  } catch {
+    return getFirestore(app)
+  }
+}
+
+export const db = initDb()
 export const auth = app ? getAuth(app) : undefined
 export const storage = app ? getStorage(app) : undefined
