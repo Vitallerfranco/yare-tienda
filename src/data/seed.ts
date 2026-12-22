@@ -1,9 +1,9 @@
 import type { Category, Product, Testimonial, FaqItem, SiteConfig, DiscountCode } from '@/types'
 
 export const seedCategories: Category[] = [
-  { id: 'cat-mates', slug: 'mates', name: 'Mates', image: '/images/categories/mates.jpg', order: 1 },
-  { id: 'cat-materas', slug: 'materas', name: 'Materas', image: '/images/categories/materas.jpg', order: 2 },
-  { id: 'cat-combos', slug: 'combos', name: 'Combos', image: '/images/categories/combos.jpg', order: 3 },
+  { id: 'cat-mates', slug: 'mates', name: 'Mates', image: '/images/products/mate-torpedo-algarrobo-1.jpg', order: 1 },
+  { id: 'cat-materas', slug: 'materas', name: 'Materas', image: '/images/products/matera-cuero-crudo-1.jpg', order: 2 },
+  { id: 'cat-combos', slug: 'combos', name: 'Combos', image: '/images/products/mate-cincelado-oscuro-1.jpg', order: 3 },
 ]
 
 const now = Date.now()
@@ -148,7 +148,7 @@ export const defaultSiteConfig: SiteConfig = {
   aboutTitle: 'Sobre Yaré',
   aboutText:
     'Yaré nació de las ganas de compartir el mate como se merece: con diseño, calidad y buena onda. Elegimos cada material y cada artesano con los que trabajamos para que cada mate, bombilla o matera que llega a tus manos tenga una historia atrás.',
-  aboutImage: '/images/about.jpg',
+  aboutImage: '/images/products/mate-imperial-alpaca-2.jpg',
   shippingText:
     'Hacemos envíos a todo el país por correo y cadetería en AMBA. Los tiempos y costos se coordinan por WhatsApp una vez confirmado el pedido.',
 }

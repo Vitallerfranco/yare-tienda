@@ -2,7 +2,16 @@ import { ProductImage } from '@/components/ui/ProductImage'
 import { InstagramIcon } from '@/components/ui/SocialIcons'
 import { useSiteConfigStore } from '@/store/siteConfigStore'
 
-const PLACEHOLDER_POSTS = Array.from({ length: 6 }, (_, i) => `/images/instagram/${i + 1}.jpg`)
+// Mientras no haya una integración real con Instagram, mostramos fotos reales
+// del catálogo a modo de vidriera (en vez de placeholders rotos).
+const FEED_POSTS = [
+  '/images/products/mate-imperial-alpaca-1.jpg',
+  '/images/products/mate-ceramica-pintada-1.jpg',
+  '/images/products/mate-calabaza-lacado-negro-1.jpg',
+  '/images/products/matera-cuero-crudo-2.jpg',
+  '/images/products/estuche-cuero-sol-2.jpg',
+  '/images/products/mate-calabaza-cobre-1.jpg',
+]
 
 export function InstagramFeed() {
   const config = useSiteConfigStore((s) => s.config)
@@ -17,7 +26,7 @@ export function InstagramFeed() {
         </a>
       </div>
       <div className="mt-8 grid grid-cols-3 gap-2 sm:gap-4">
-        {PLACEHOLDER_POSTS.map((src, i) => (
+        {FEED_POSTS.map((src, i) => (
           <a
             key={src}
             href={config.instagramUrl}

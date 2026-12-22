@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "set-admin": "node scripts/set-admin-claim.mjs",
-    "migrate-seed": "node scripts/migrate-seed-to-firestore.mjs"
+    "migrate-seed": "node --experimental-strip-types scripts/migrate-seed-to-firestore.mjs"
   },
   "dependencies": {
     "firebase": "^13.5.0",

@@ -2,7 +2,10 @@
 // Firestore project: categories, products, discount codes and site config.
 // Run it once, right after creating the Firebase project and enabling Firestore:
 //
-//   GOOGLE_APPLICATION_CREDENTIALS=./service-account.json node scripts/migrate-seed-to-firestore.mjs
+//   GOOGLE_APPLICATION_CREDENTIALS=./service-account.json npm run migrate-seed
+//
+// (npm run migrate-seed passes --experimental-strip-types so Node can import
+// src/data/seed.ts directly, with no build step.)
 //
 // Safe to re-run: it upserts by fixed document ids, so running it twice just
 // overwrites the same documents instead of duplicating them.
@@ -11,7 +14,6 @@ import { getFirestore } from 'firebase-admin/firestore'
 import { readFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
-import ts from 'typescript'
 
 const credsPath = process.env.GOOGLE_APPLICATION_CREDENTIALS
 const app = credsPath && existsSync(credsPath)
@@ -20,18 +22,9 @@ const app = credsPath && existsSync(credsPath)
 
 const db = getFirestore(app)
 
-// Load src/data/seed.ts without a bundler: transpile it on the fly and import it.
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const seedPath = path.join(__dirname, '..', 'src', 'data', 'seed.ts')
-const source = readFileSync(seedPath, 'utf-8')
-const { outputText } = ts.transpileModule(source, {
-  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2020 },
-})
-const tmpPath = path.join(__dirname, '.seed-compiled.mjs')
-const { writeFileSync, unlinkSync } = await import('node:fs')
-writeFileSync(tmpPath, outputText)
-const seed = await import(`file://${tmpPath}`)
-unlinkSync(tmpPath)
+const seed = await import(`file://${seedPath}`)
 
 const {
   seedCategories, seedProducts, seedDiscountCodes, seedTestimonials, seedFaqs, defaultSiteConfig,
