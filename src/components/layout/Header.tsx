@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { Menu, Search, ShoppingBag, X } from 'lucide-react'
 import { useCartStore } from '@/store/cartStore'
 import logo from '@/assets/yare-logo-navidad.png'
@@ -12,8 +12,22 @@ const NAV_LINKS = [
   { to: '/nosotros', label: 'Nosotros' },
 ]
 
+// Varios links de la nav apuntan al mismo path ("/productos") y solo
+// difieren por el query string (?categoria=...). El `isActive` por defecto
+// de NavLink solo mira el pathname, así que marcaba "Catálogo", "Mates" y
+// "Materas" como activos al mismo tiempo. Esta función compara también la
+// categoría del query string para que solo se resalte el link correcto.
+function isLinkActive(to: string, pathname: string, search: string): boolean {
+  const [path, query] = to.split('?')
+  if (pathname !== path) return false
+  const currentCategoria = new URLSearchParams(search).get('categoria')
+  if (!query) return !currentCategoria
+  return new URLSearchParams(query).get('categoria') === currentCategoria
+}
+
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const location = useLocation()
   const openCart = useCartStore((s) => s.openCart)
   const totalQuantity = useCartStore((s) => s.totalQuantity())
 
@@ -35,17 +49,15 @@ export function Header() {
 
         <nav className="hidden md:flex items-center gap-8" aria-label="Navegación principal">
           {NAV_LINKS.map((link) => (
-            <NavLink
+            <Link
               key={link.to}
               to={link.to}
-              className={({ isActive }) =>
-                `text-sm font-medium tracking-wide transition-colors hover:text-bronze ${
-                  isActive ? 'text-bronze' : 'text-olive-900'
-                }`
-              }
+              className={`text-sm font-medium tracking-wide transition-colors hover:text-bronze ${
+                isLinkActive(link.to, location.pathname, location.search) ? 'text-bronze' : 'text-olive-900'
+              }`}
             >
               {link.label}
-            </NavLink>
+            </Link>
           ))}
         </nav>
 
@@ -68,14 +80,16 @@ export function Header() {
         <nav className="md:hidden border-t border-olive-900/10 bg-cream" aria-label="Navegación móvil">
           <div className="container-yare flex flex-col py-4">
             {NAV_LINKS.map((link) => (
-              <NavLink
+              <Link
                 key={link.to}
                 to={link.to}
                 onClick={() => setMenuOpen(false)}
-                className="py-3 text-sm font-medium border-b border-olive-900/5 last:border-0"
+                className={`py-3 text-sm font-medium border-b border-olive-900/5 last:border-0 ${
+                  isLinkActive(link.to, location.pathname, location.search) ? 'text-bronze' : ''
+                }`}
               >
                 {link.label}
-              </NavLink>
+              </Link>
             ))}
           </div>
         </nav>

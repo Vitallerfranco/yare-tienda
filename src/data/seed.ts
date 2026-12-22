@@ -35,7 +35,6 @@ export const seedProducts: Product[] = [
     priceRetail: 38000, featured: true, stock: 14,
     description: 'Mate de calabaza forrado en cuero crudo cosido a mano, con virola de alpaca repujada. Una pieza clásica, pensada para durar toda la vida.',
     materials: 'Calabaza natural, cuero crudo, alpaca (alpaca nickel silver)',
-    measurements: 'Alto 10 cm · Diámetro boca 5 cm',
     images: ['/images/products/mate-imperial-alpaca-1.jpg', '/images/products/mate-imperial-alpaca-2.jpg'],
     tags: ['mas-vendido', 'premium'],
   }),
@@ -44,7 +43,6 @@ export const seedProducts: Product[] = [
     priceRetail: 24000, stock: 18,
     description: 'Tallado en madera de algarrobo maciza, con virola de alpaca lisa. Forma torpedo, ideal para mates de pico ancho y cebado parado.',
     materials: 'Algarrobo macizo, virola de alpaca',
-    measurements: 'Alto 10 cm',
     images: ['/images/products/mate-torpedo-algarrobo-1.jpg', '/images/products/mate-torpedo-algarrobo-2.jpg'],
   }),
   product({
@@ -83,7 +81,6 @@ export const seedProducts: Product[] = [
     priceRetail: 26000, stock: 16,
     description: 'Calabaza lacada en negro, con virola de alpaca y base de tres patas torneadas. Un clásico con mucho carácter.',
     materials: 'Calabaza lacada, virola de alpaca, base de madera',
-    measurements: 'Alto 10 cm',
     images: ['/images/products/mate-calabaza-lacado-negro-1.jpg'],
   }),
   product({
@@ -91,7 +88,6 @@ export const seedProducts: Product[] = [
     priceRetail: 45000, salePrice: 36000, featured: true, stock: 9,
     description: 'Calabaza lacada en rojo, con virola de alpaca repujada a mano y base de madera de tres patas. Una pieza premium para los que más saben de mate.',
     materials: 'Calabaza lacada, alpaca repujada, base de madera',
-    measurements: 'Alto 11 cm',
     images: ['/images/products/mate-imperial-rojo-1.jpg'],
     tags: ['premium'],
   }),
@@ -100,7 +96,6 @@ export const seedProducts: Product[] = [
     priceRetail: 27500, stock: 15,
     description: 'Calabaza lacada en tono cobre, con virola de alpaca grabada en damero y base de tres patas.',
     materials: 'Calabaza lacada, virola de alpaca, base de madera',
-    measurements: 'Alto 10 cm',
     images: ['/images/products/mate-calabaza-cobre-1.jpg'],
   }),
   product({
@@ -115,7 +110,6 @@ export const seedProducts: Product[] = [
     priceRetail: 29000, stock: 11,
     description: 'Calabaza con textura cincelada y virola de alpaca grabada, sobre base de tres patas. Una terminación rústica y elegante.',
     materials: 'Calabaza, virola de alpaca, base de madera',
-    measurements: 'Alto 10 cm',
     images: ['/images/products/mate-cincelado-oscuro-1.jpg'],
   }),
 ]

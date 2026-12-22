@@ -45,6 +45,8 @@ export default function AdminProductoForm() {
   const [slugEdited, setSlugEdited] = useState(false)
   const [error, setError] = useState('')
 
+  const isMatesCategory = (categories ?? []).find((c) => c.id === form.categoryId)?.slug === 'mates'
+
   useEffect(() => {
     if (existing) {
       setForm(existing)
@@ -117,10 +119,13 @@ export default function AdminProductoForm() {
         setSaving(false)
         return
       }
+      // Los mates no muestran medidas en la ficha de producto: no guardamos
+      // un valor que quedaría oculto e inconsistente con lo que se ve.
+      const payload = isMatesCategory ? { ...form, measurements: '' } : form
       if (isEditing && id) {
-        await updateProduct(id, form)
+        await updateProduct(id, payload)
       } else {
-        await createProduct(form)
+        await createProduct(payload)
       }
       navigate('/admin/productos')
     } catch {
@@ -168,7 +173,7 @@ export default function AdminProductoForm() {
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className={`grid gap-4 ${isMatesCategory ? 'grid-cols-1' : 'grid-cols-2'}`}>
           <div>
             <label className="mb-1 block text-sm font-medium">Materiales</label>
             <input
@@ -177,14 +182,16 @@ export default function AdminProductoForm() {
               className="w-full rounded-lg border border-olive-900/20 bg-cream px-3 py-2.5 outline-none focus:border-bronze"
             />
           </div>
-          <div>
-            <label className="mb-1 block text-sm font-medium">Medidas</label>
-            <input
-              value={form.measurements}
-              onChange={(e) => update('measurements', e.target.value)}
-              className="w-full rounded-lg border border-olive-900/20 bg-cream px-3 py-2.5 outline-none focus:border-bronze"
-            />
-          </div>
+          {!isMatesCategory && (
+            <div>
+              <label className="mb-1 block text-sm font-medium">Medidas</label>
+              <input
+                value={form.measurements}
+                onChange={(e) => update('measurements', e.target.value)}
+                className="w-full rounded-lg border border-olive-900/20 bg-cream px-3 py-2.5 outline-none focus:border-bronze"
+              />
+            </div>
+          )}
         </div>
 
         <div>
